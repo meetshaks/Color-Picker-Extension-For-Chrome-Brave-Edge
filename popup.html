@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Color Picker</title>
+    <link rel="stylesheet" href="popup.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Color Picker</h1>
+        </header>
+
+        <main>
+            <button id="pick-btn" class="pick-btn">
+                <span class="icon">🎨</span> Pick Color
+            </button>
+            <p class="shortcut-hint">Press <strong>Alt+C</strong> to pick color code instantly</p>
+
+            <div id="result-container" class="result-container hidden">
+                <div class="color-preview-wrapper">
+                    <div id="color-preview" class="color-preview"></div>
+                    <div id="color-name" class="color-name"></div>
+                </div>
+
+                <div class="color-details">
+                    <div class="color-row">
+                        <span class="label">HEX</span>
+                        <span id="hex-value" class="value"></span>
+                        <button class="copy-btn" data-target="hex-value">Copy</button>
+                    </div>
+                    <div class="color-row">
+                        <span class="label">RGB</span>
+                        <span id="rgb-value" class="value"></span>
+                        <button class="copy-btn" data-target="rgb-value">Copy</button>
+                    </div>
+                    <div class="color-row">
+                        <span class="label">HSL</span>
+                        <span id="hsl-value" class="value"></span>
+                        <button class="copy-btn" data-target="hsl-value">Copy</button>
+                    </div>
+                </div>
+
+                <div class="palette-section">
+                    <h3>Harmony</h3>
+                    <div id="palette-container" class="palette-container">
+                        <!-- Palette items injected here -->
+                    </div>
+                </div>
+
+                <div class="contrast-section">
+                    <h3>Contrast Checker (WCAG)</h3>
+                    <div class="contrast-grid">
+                        <div class="contrast-item">
+                            <span class="contrast-label">vs White</span>
+                            <span id="contrast-white" class="contrast-value">-</span>
+                        </div>
+                        <div class="contrast-item">
+                            <span class="contrast-label">vs Black</span>
+                            <span id="contrast-black" class="contrast-value">-</span>
+                        </div>
+                    </div>
+                    <div class="custom-contrast">
+                        <label for="custom-bg-picker">vs Custom:</label>
+                        <input type="color" id="custom-bg-picker" value="#ffffff">
+                        <span id="contrast-custom" class="contrast-value">-</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="history-section">
+                <h2>Favorites</h2>
+                <div id="favorites-list" class="history-list">
+                    <!-- Favorites injected here -->
+                </div>
+
+                <div class="history-header-row">
+                    <h2>History</h2>
+                    <button id="clear-history-btn" class="clear-btn">Clear</button>
+                </div>
+                <div id="history-list" class="history-list-grouped">
+                    <!-- History groups injected here -->
+                </div>
+            </div>
+        </main>
+    </div>
+    <div id="confirm-modal" class="modal hidden">
+        <div class="modal-content">
+            <h3>Clear History?</h3>
+            <p>This will remove all colors except your favorites.</p>
+            <div class="modal-actions">
+                <button id="cancel-clear" class="modal-btn cancel">Cancel</button>
+                <button id="confirm-clear" class="modal-btn confirm">Clear</button>
+            </div>
+        </div>
+    </div>
+    <div id="toast" class="toast hidden">Copied!</div>
+    <script src="color-name.js"></script>
+    <script src="popup.js"></script>
+</body>
+
+</html>
